@@ -1,0 +1,104 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2580
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\froman\fcharset0 Times-Roman;}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;}
+{\*\expandedcolortbl;;\cssrgb\c0\c0\c0;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\deftab720
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs24 \cf2 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 import React, \{ useEffect, useMemo, useState \} from "react";\
+import \{ Card, CardContent, CardHeader, CardTitle \} from "@/components/ui/card";\
+import \{ Button \} from "@/components/ui/button";\
+import \{ Input \} from "@/components/ui/input";\
+import \{ Textarea \} from "@/components/ui/textarea";\
+import \{ Tabs, TabsContent, TabsList, TabsTrigger \} from "@/components/ui/tabs";\
+import \{ Badge \} from "@/components/ui/badge";\
+import \{\
+CalendarDays,\
+HandHeart,\
+Mic,\
+Search,\
+MapPin,\
+Phone,\
+Mail,\
+Share2,\
+ExternalLink,\
+Download,\
+Plus,\
+Trash2,\
+Pencil,\
+\} from "lucide-react";\
+\
+/**\
+* MAC Orlando \'97 Church App MVP\
+*\
+* What it includes:\
+* - Weekly schedule (editable)\
+* - Give/Donations page (links + instructions)\
+* - Sermon library (previous preachings) with search + tags\
+* - Simple \'93Admin Mode\'94 (local only) to add/edit/delete schedule & sermons\
+*\
+* How to use the logo:\
+* - Put your logo file in /public/logo.png\
+* (in Next.js: /public/logo.png; in Vite/CRA: public/logo.png)\
+*/\
+\
+// -----------------------\
+// Local storage helpers\
+// -----------------------\
+const STORAGE_KEY = "mac_orlando_app_v1";\
+\
+function loadState() \{\
+try \{\
+const raw = localStorage.getItem(STORAGE_KEY);\
+if (!raw) return null;\
+return JSON.parse(raw);\
+\} catch \{\
+return null;\
+\}\
+\}\
+\
+function saveState(state) \{\
+try \{\
+localStorage.setItem(STORAGE_KEY, JSON.stringify(state));\
+\} catch \{\
+// ignore\
+\}\
+\}\
+\
+// -----------------------\
+// Defaults (edit anytime)\
+// -----------------------\
+const DEFAULTS = \{\
+church: \{\
+name: "MAC Orlando",\
+pastor: "Pastor Flavio Pinto",\
+tagline: "A igreja para sua fam\'edlia crescer em Cristo.",\
+addressLine: "Orlando, FL",\
+phone: "(407) 725-2217",\
+email: "",\
+website: "",\
+instagram: "",\
+\},\
+schedule: \{\
+weekOf: new Date().toISOString().slice(0, 10),\
+items: [\
+\{\
+id: crypto.randomUUID(),\
+title: "Culto de Celebra\'e7\'e3o",\
+day: "Sunday",\
+time: "10:00 AM",\
+location: "Main Hall",\
+notes: "Chegue 15 min cedo para comunh\'e3o e ora\'e7\'e3o.",\
+\},\
+\{\
+id: crypto.randomUUID(),\
+title: "C\'e9lula / Reuni\'e3o de Meio de Semana",\
+day: "Wednesday",\
+time: "5:00 PM \'96 8:00 PM",\
+location: "Orlando / To Be Confirmed",\
+notes: "Tema da semana e avisos.",\
+\
+\
+}
